@@ -21,6 +21,8 @@ import view.modules.TooltipModule;
 
 import java.util.*;
 
+import static com.codingame.game.Constants.*;
+
 public class Referee extends AbstractReferee {
     private final Set<InGameEntity> gameEntitySet = new HashSet<>();
     private final Set<Robot> robotSet = new HashSet<>();
@@ -257,7 +259,7 @@ public class Referee extends AbstractReferee {
         for (InGameEntity InGameEntity : gameEntitySet) {
             String input = InGameEntity.getSelfInfo(league, enemyBots, player.getIndex())
                     .replaceAll("\\s+$", "");
-            if (league > 2 && InGameEntity.getType() == EntityType.ROBOT) {
+            if ((PERFECT_INFORMATION || league > 2) && InGameEntity.getType() == EntityType.ROBOT) {
                 int healthRank, shieldRank, totalRank, borderDistRank, distEnRank;
                 healthRank = healthRankings.get(InGameEntity.getId());
                 shieldRank = shieldRankings.get(InGameEntity.getId());

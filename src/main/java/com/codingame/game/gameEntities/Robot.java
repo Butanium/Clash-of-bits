@@ -258,7 +258,7 @@ public class Robot extends InGameEntity {
         String type = asker.getTeam() == getTeam() ? "ALLY" : "ENEMY";
         String distToAsker = getRange(asker) + "";
         String distAskerRank = distRank + "";
-        if (league > 1) {
+        if (PERFECT_INFORMATION || league > 1) {
             shieldComp = asker.compareShield(this) + "";
             healthComp = asker.compareHealth(this) + "";
             totComp = asker.compareTotal(this) + "";
@@ -275,10 +275,10 @@ public class Robot extends InGameEntity {
         borderDist = borderDistRank = "0";
         String id = getId() + "";
         String type = playerId == getTeam() ? "ALLY" : "ENEMY";
-        String appHealth = getApproximateHealth() + "";
-        String appShield = getApproximateShield() + "";
+        String appHealth = PERFECT_INFORMATION ? ((int) getHealth()) + "" : getApproximateHealth() + "";
+        String appShield = PERFECT_INFORMATION ? ((int) getShield()) + "" : getApproximateShield() + "";
         String actionWithTarg = getLastActionWithTarget();
-        if (league > 1) {
+        if (PERFECT_INFORMATION || league > 1) {
             int acc = 3;
             for (Robot enemy : enemies) {
                 if (enemy.getId() == this.getId()) {
@@ -289,7 +289,7 @@ public class Robot extends InGameEntity {
             distEn = "" + acc;
             borderDist = getRange(getBorderDist()) + "";
         }
-        if (league > 2) {
+        if (PERFECT_INFORMATION || league > 2) {
             healthRank = shieldRank = totalRank = borderDistRank = distEnRank = "%d";
         }
         return String.join(" ", id, type, appHealth, appShield, actionWithTarg,
@@ -303,7 +303,7 @@ public class Robot extends InGameEntity {
         String type = "ON_AIR";
         String distMe = "0";
         String distMeRank = "1";
-        if (league > 1) {
+        if (PERFECT_INFORMATION || league > 1) {
             shieldComp = healthComp = totComp = "0";
         }
         return String.join(" ", id, type, distMe, distMeRank,
