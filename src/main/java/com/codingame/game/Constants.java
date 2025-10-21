@@ -5,6 +5,7 @@ import com.codingame.game.gameElements.Point;
 public class Constants {
 
     //Game\\
+    public static final boolean PERFECT_INFO_MODE = true; // Set to true for perfect information, false for imperfect information
     public static final String Attack = "ATTACK";
     public static final String Idle = "IDLE";
     public static final String Flee = "FLEE";
