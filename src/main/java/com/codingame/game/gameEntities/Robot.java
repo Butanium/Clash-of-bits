@@ -258,6 +258,17 @@ public class Robot extends InGameEntity {
         String type = asker.getTeam() == getTeam() ? "ALLY" : "ENEMY";
         String distToAsker = getRange(asker) + "";
         String distAskerRank = distRank + "";
+
+        if (PERFECT_INFO_MODE) {
+            // In perfect info mode, provide exact position and health/shield values
+            String xPos = String.format("%.2f", getX());
+            String yPos = String.format("%.2f", getY());
+            String exactHealth = (int) Math.round(health) + "";
+            String exactShield = (int) Math.round(shieldHealth) + "";
+            return String.join(" ", id, type, xPos, yPos, distToAsker, distAskerRank,
+                    exactHealth, exactShield);
+        }
+
         if (league > 1) {
             shieldComp = asker.compareShield(this) + "";
             healthComp = asker.compareHealth(this) + "";
@@ -278,6 +289,24 @@ public class Robot extends InGameEntity {
         String appHealth = getApproximateHealth() + "";
         String appShield = getApproximateShield() + "";
         String actionWithTarg = getLastActionWithTarget();
+
+        if (PERFECT_INFO_MODE) {
+            // In perfect info mode, provide exact position and complete information
+            String xPos = String.format("%.2f", getX());
+            String yPos = String.format("%.2f", getY());
+            int acc = 3;
+            for (Robot enemy : enemies) {
+                if (enemy.getId() == this.getId()) {
+                    continue;
+                }
+                acc = Math.min(acc, getRange(enemy));
+            }
+            distEn = "" + acc;
+            borderDist = getRange(getBorderDist()) + "";
+            return String.join(" ", id, type, xPos, yPos, appHealth, appShield, actionWithTarg,
+                    distEn, borderDist);
+        }
+
         if (league > 1) {
             int acc = 3;
             for (Robot enemy : enemies) {
@@ -303,6 +332,17 @@ public class Robot extends InGameEntity {
         String type = "ON_AIR";
         String distMe = "0";
         String distMeRank = "1";
+
+        if (PERFECT_INFO_MODE) {
+            // In perfect info mode, provide exact position and health/shield for own bot
+            String xPos = String.format("%.2f", getX());
+            String yPos = String.format("%.2f", getY());
+            String exactHealth = (int) Math.round(health) + "";
+            String exactShield = (int) Math.round(shieldHealth) + "";
+            return String.join(" ", id, type, xPos, yPos, distMe, distMeRank,
+                    exactHealth, exactShield);
+        }
+
         if (league > 1) {
             shieldComp = healthComp = totComp = "0";
         }
@@ -311,6 +351,9 @@ public class Robot extends InGameEntity {
     }
 
     public int getApproximateHealth() {
+        if (PERFECT_INFO_MODE) {
+            return (int) Math.round(health);
+        }
         double hr = getHealthRatio();
         if (hr < .25) {
             return 0;
@@ -328,6 +371,9 @@ public class Robot extends InGameEntity {
     }
 
     public int getApproximateShield() {
+        if (PERFECT_INFO_MODE) {
+            return (int) Math.round(shieldHealth);
+        }
         double sr = getShieldRatio();
         if (sr == 0) {
             return 0;
